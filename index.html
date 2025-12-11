@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Security Framework - Web Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ OS Security Framework</h1>
+            <p class="subtitle">Detecting and Mitigating OS Security Vulnerabilities</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h2>Framework Controls</h2>
+                <div class="button-group">
+                    <button onclick="simulateBufferOverflow()" class="btn btn-danger">
+                        Buffer Overflow Attack
+                    </button>
+                    <button onclick="simulateBackdoor()" class="btn btn-danger">
+                        Backdoor/Trojan Attack
+                    </button>
+                    <button onclick="simulateCachePoisoning()" class="btn btn-danger">
+                        Cache Poisoning Attack
+                    </button>
+                    <button onclick="runAllSimulations()" class="btn btn-primary">
+                        Run All Simulations
+                    </button>
+                    <button onclick="clearAlerts()" class="btn btn-secondary">
+                        Clear Alerts
+                    </button>
+                </div>
+                <div class="button-group">
+                    <button onclick="showProtectionStatus()" class="btn btn-info">
+                        System Protection Status
+                    </button>
+                    <button onclick="showRecommendations('buffer')" class="btn btn-warning">
+                        Buffer Overflow Recommendations
+                    </button>
+                    <button onclick="showRecommendations('backdoor')" class="btn btn-warning">
+                        Backdoor Recommendations
+                    </button>
+                    <button onclick="showRecommendations('cache')" class="btn btn-warning">
+                        Cache Poisoning Recommendations
+                    </button>
+                </div>
+            </div>
+
+            <!-- System Protection Status Panel -->
+            <div id="protectionPanel" class="panel hidden">
+                <h3>🖥️ System Protection Status</h3>
+                <div class="protection-grid">
+                    <div class="protection-item">
+                        <span class="protection-label">Stack Canary:</span>
+                        <span id="stackCanary" class="status-badge">Checking...</span>
+                    </div>
+                    <div class="protection-item">
+                        <span class="protection-label">ASLR:</span>
+                        <span id="aslr" class="status-badge">Checking...</span>
+                    </div>
+                    <div class="protection-item">
+                        <span class="protection-label">NX Bit:</span>
+                        <span id="nxBit" class="status-badge">Checking...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>🚨 Security Alerts</h2>
+                    <span class="badge" id="alertCount">0</span>
+                </div>
+                <div id="alertsContainer" class="alerts-container">
+                    <p class="no-alerts">No alerts yet. Run an attack simulation to see alerts.</p>
+                </div>
+            </div>
+
+            <!-- Recommendations Panel -->
+            <div id="recommendationsPanel" class="panel hidden">
+                <h3 id="recommendationTitle">Recommendations</h3>
+                <div id="recommendationsContent"></div>
+            </div>
+
+            <!-- Log Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>📋 Event Log</h2>
+                    <button onclick="clearLog()" class="btn-small">Clear Log</button>
+                </div>
+                <div id="logContainer" class="log-container">
+                    <div class="log-entry">
+                        <span class="log-time">[<span id="logTime"></span>]</span>
+                        <span class="log-severity severity-low">[LOW]</span>
+                        <span class="log-message">Security Framework initialized</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="framework.js"></script>
+</body>
+</html>
+

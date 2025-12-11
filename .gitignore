@@ -1,0 +1,22 @@
+# Compiled executables
+*.exe
+*.o
+*.obj
+
+# Log files
+*.log
+
+# IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+os_security_framework
+*.dll
+
